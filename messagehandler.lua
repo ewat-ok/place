@@ -1,6 +1,6 @@
 print("Worked.")
 
-local ChatEvent = game.ReplicatedStorage.Remotes.LetterChatEvent
+local event = game.ReplicatedStorage.Remotes.LetterChatEvent
 local TextService = game:GetService("TextService")
 local traitshandler = require(game.ReplicatedStorage.Modules.TraitsHandler)
 local EffectReplicator = require(game.ReplicatedStorage.Modules.effectreplicator) 
@@ -49,16 +49,7 @@ local MAX_MESSAGES = 40
 
 local bannedWords = {
 	-- Swears
-	["fuck"] = true,
-	["fucking"] = true,
-	["shit"] = true,
-	["bitch"] = true,
-	["asshole"] = true,
-	["motherfucker"] = true,
-	["cunt"] = true,
-	["dick"] = true,
-	["cock"] = true,
-	["pussy"] = true,
+	
 
 
 }
@@ -112,7 +103,7 @@ local function postMessages()
 	table.clear(messageBuffer)
 end
 
-ChatEvent.OnServerEvent:Connect(function(player, message,distance,languagespeakingin)
+event.OnServerEvent:Connect(function(player, message,distance,languagespeakingin)
 
 	if typeof(message) ~= "string" or message == "" then
 		return
@@ -202,7 +193,7 @@ ChatEvent.OnServerEvent:Connect(function(player, message,distance,languagespeaki
 	--print(voicevolumes)
 
 
-	ChatEvent:FireAllClients(player, filtered,distance,voicevolumes,languagespeakingin)
+	event:FireAllClients(player, filtered,distance,voicevolumes,languagespeakingin)
 	local sadtalk = false
 	if player.Character then
 		if traitshandler.HasTrait(player,"SadTalk") then
