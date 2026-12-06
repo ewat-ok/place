@@ -1,4 +1,4 @@
-
+print("Worked.")
 
 local ChatEvent = game.ReplicatedStorage.Remotes.LetterChatEvent
 local TextService = game:GetService("TextService")
